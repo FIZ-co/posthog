@@ -72,7 +72,7 @@ COPYFILE_DISABLE=1 tar -cf - \
     -e BUILD_COMMIT="$HOST_COMMIT" \
     -e MAKE_TARGETS="$MAKE_TARGETS" \
     -v "$OUT_DIR":/out \
-    node:22-bookworm bash -lc '
+    node:22.24.0-bookworm bash -lc '
       set -euo pipefail
       trap "rc=\$?; echo >&2; echo \"[build-linux-docker] FAILED (exit \$rc) at line \$LINENO: \$BASH_COMMAND\" >&2; exit \$rc" ERR
       mkdir -p /work && cd /work && tar -xf -
