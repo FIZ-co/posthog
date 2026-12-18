@@ -8,7 +8,11 @@
 #
 # Build stage: Compile nodejs and dependencies
 #
+FROM node:24.24.0-bookworm-slim AS node-runtime
 FROM ghcr.io/posthog/rust-node-container:bookworm_rust_1.91-node_24.13.0 AS nodejs-build
+# Use the runtime binary during the build while keeping the Rust toolchain.
+COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
+RUN test "$(command -v node)" = /usr/local/bin/node
 
 # Compile and install system dependencies
 # Add Confluent's client repository for librdkafka 2.12.0
@@ -86,7 +90,7 @@ RUN NODE_OPTIONS="--max-old-space-size=16384" bin/turbo --filter=@posthog/nodejs
 #
 # Runtime stage: Minimal image with only nodejs runtime dependencies
 #
-FROM node:24.13.0-bookworm-slim
+FROM node-runtime
 WORKDIR /code
 SHELL ["/bin/bash", "-e", "-o", "pipefail", "-c"]
 

@@ -10,8 +10,8 @@
 
 # Pin the same Node version as the rest of the monorepo (.nvmrc).
 # The digest wins over the tag — update both together when bumping NODE_VERSION.
-ARG NODE_VERSION=24.13.0
-ARG NODE_IMAGE=node:${NODE_VERSION}-bookworm-slim@sha256:4660b1ca8b28d6d1906fd644abe34b2ed81d15434d26d845ef0aced307cf4b6f
+ARG NODE_VERSION=24.24.0
+ARG NODE_IMAGE=node:${NODE_VERSION}-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
 
 #
 # Build stage — install workspace deps, bundle the Hono entry into a single .mjs.
